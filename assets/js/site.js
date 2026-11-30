@@ -62,7 +62,9 @@
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
     if (!toc.length) return;
     var atual = 0;
-    secoes.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 160) atual = i; });
+    // a seção que já passou de 40% da tela fica marcada
+    var limite = Math.max(160, window.innerHeight * 0.4);
+    secoes.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < limite) atual = i; });
     // no fim da página, a última seção que já apareceu fica marcada
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
       secoes.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < window.innerHeight) atual = i; });
