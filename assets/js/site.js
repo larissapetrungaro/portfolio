@@ -63,6 +63,10 @@
     if (!toc.length) return;
     var atual = 0;
     secoes.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 160) atual = i; });
+    // no fim da página, a última seção que já apareceu fica marcada
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      secoes.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < window.innerHeight) atual = i; });
+    }
     toc.forEach(function (a, i) { a.setAttribute('aria-current', i === atual ? 'true' : 'false'); });
   }
   window.addEventListener('scroll', function () {
