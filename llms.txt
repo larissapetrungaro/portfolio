@@ -1,0 +1,46 @@
+# Larissa Petrungaro · Product Designer
+
+> Product Designer no Rio de Janeiro, Brasil, com 2,5 anos na área. Desenha produtos de educação e de conversão de ponta a ponta: arquitetura de informação, fluxos, protótipos navegáveis, testes de usabilidade e checkout. Aberta a vagas de Product Designer.
+> Product Designer in Rio de Janeiro, Brazil, with 2.5 years of experience. Designs education and conversion products end to end: information architecture, user flows, interactive prototypes, usability testing and checkout. Open to Product Designer roles.
+
+Este arquivo resume o portfólio para agentes de IA. Todas as páginas existem em português (/) e em inglês (/en/).
+
+- Cargo atual: Web Designer atuando como UX/UI na LM Cursos de Trânsito (10/2025–atual), única pessoa de design nos produtos Oficina Concursos, LM Cursos de Trânsito, Facilita CNH e EasyMath.
+- Antes: UX/UI Designer freelance na Clubee (2024–2025) e na Cria Dev (2024), UI Designer freelance no Galpão da Sopa (2024), Designer no Ministério Público do RJ (2019–2020).
+- Formação: pós-graduação em Gestão de Projetos (Descomplica, 2022–2023); graduação em Design e Comunicação Visual (Estácio de Sá, 2017–2021).
+- Ferramentas: Figma, FigJam, Miro, Lovable, Claude, ChatGPT, Magnific, HTML e CSS.
+- Idiomas do site: português e inglês.
+
+## Cases
+
+- [LP de Transporte Escolar · Uma repaginação focada em conversão](https://www.larissapetrungaro.com.br/projetos/lp-transporte-escolar/): redesign da landing page de um curso da LM. Em teste A/B no Google Ads (28/10 a 30/11/2026), a nova página teve 49% mais matrículas que a original e custo por matrícula 33,6% menor.
+- [EasyMath · Redesign da trilha de estudos](https://www.larissapetrungaro.com.br/cases/easymath/): app de reforço em matemática; trilha por unidades, um único indicador de progresso e o card "Continue aqui".
+- [Facilita CNH · Agendamento de aulas práticas](https://www.larissapetrungaro.com.br/cases/facilita-cnh/): fluxo no app da busca pelo instrutor até o pagamento da aula.
+- [LM Cursos de Trânsito · Novo carrinho e checkout](https://www.larissapetrungaro.com.br/cases/lm-checkout/): carrinho e checkout em uma página, com desconto progressivo e cashback.
+- [Oficina Concursos · Redesign do site oficial](https://www.larissapetrungaro.com.br/cases/oficina-concursos/): catálogo organizado pelo momento do edital e página de curso com tudo o que pesa na matrícula.
+
+## Outros projetos
+
+- [AXL Seguros](https://www.larissapetrungaro.com.br/projetos/axl-seguros/): projeto acadêmico; um app para reunir os 8 sistemas da seguradora, com entrevistas, card sorting e dois testes de usabilidade.
+- [Clubee](https://www.larissapetrungaro.com.br/projetos/clubee/): freelance; app de fidelidade com pontos e cupons para o comércio local, nas versões cliente e estabelecimento.
+- [Reuse](https://www.larissapetrungaro.com.br/projetos/reuse/): TCC; app que ensina reciclagem e reuso com aulas curtas, desafios e medalhas, criado a partir de uma pesquisa com 100 pessoas.
+
+## Sobre e contato
+
+- [Sobre](https://www.larissapetrungaro.com.br/sobre/): trajetória, formação, problemas que resolve e formulário de contato.
+- [Currículo (PDF)](https://www.larissapetrungaro.com.br/assets/larissa-petrungaro-curriculo.pdf)
+- [LinkedIn](https://www.linkedin.com/in/larissa-petrungaro/)
+
+## English
+
+- [Home](https://www.larissapetrungaro.com.br/en/)
+- [About](https://www.larissapetrungaro.com.br/en/about/)
+- [Resume (PDF)](https://www.larissapetrungaro.com.br/assets/larissa-petrungaro-resume.pdf)
+- [School Transport landing page](https://www.larissapetrungaro.com.br/en/projects/school-transport-lp/): 49% more enrollments and 33.6% lower cost per enrollment in a Google Ads A/B test.
+- [EasyMath](https://www.larissapetrungaro.com.br/en/cases/easymath/)
+- [Facilita CNH](https://www.larissapetrungaro.com.br/en/cases/facilita-cnh/)
+- [LM Cursos de Trânsito checkout](https://www.larissapetrungaro.com.br/en/cases/lm-checkout/)
+- [Oficina Concursos](https://www.larissapetrungaro.com.br/en/cases/oficina-concursos/)
+- [AXL Seguros](https://www.larissapetrungaro.com.br/en/projects/axl-seguros/)
+- [Clubee](https://www.larissapetrungaro.com.br/en/projects/clubee/)
+- [Reuse](https://www.larissapetrungaro.com.br/en/projects/reuse/)
