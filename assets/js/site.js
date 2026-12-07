@@ -1,4 +1,20 @@
 (function () {
+  // copiar e-mail
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.copy-email');
+    if (!b) return;
+    var en = document.documentElement.lang === 'en';
+    var st = b.parentNode.querySelector('.copy-status');
+    var done = function () {
+      b.textContent = en ? 'Copied ✓' : 'Copiado ✓';
+      if (st) st.textContent = en ? 'Email copied' : 'E-mail copiado';
+      setTimeout(function () { b.textContent = en ? 'Copy' : 'Copiar'; if (st) st.textContent = ''; }, 2500);
+    };
+    var mail = b.getAttribute('data-email');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(mail).then(done, function () { window.location.href = 'mailto:' + mail; });
+    } else { window.location.href = 'mailto:' + mail; }
+  });
   var root = document.documentElement;
   var EN = (root.getAttribute('lang') || '').indexOf('en') === 0;
   var L = EN ? {

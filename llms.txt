@@ -29,6 +29,7 @@ Este arquivo resume o portfólio para agentes de IA. Todas as páginas existem e
 
 - [Sobre mim](https://www.larissapetrungaro.com.br/sobre/): trajetória, formação, problemas que resolve e formulário de contato.
 - [Currículo (PDF)](https://www.larissapetrungaro.com.br/assets/larissa-petrungaro-curriculo.pdf)
+- E-mail: larissapetrungaro@gmail.com
 - [LinkedIn](https://www.linkedin.com/in/larissa-petrungaro/)
 - [GitHub](https://github.com/larissapetrungaro): código deste portfólio.
 
