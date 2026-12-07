@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system do EasyMath v0.1.0 · Larissa Petrungaro</title>
+<meta name="description" content="Design system v0.1.0 do app EasyMath, completo: princípios, cores, tipografia, espaçamento, componentes, conteúdo e acessibilidade.">
+<link rel="canonical" href="https://www.larissapetrungaro.com.br/cases/easymath/design-system/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--surface:#f5f5f4;--border:#e2e2e0;--ink:#111;--ink-muted:#4d4d4d;--focus:#111;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#0e0e0e;--surface:#181818;--border:#2e2e2e;--ink:#f5f5f5;--ink-muted:#b3b3b3;--focus:#fff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6}
+a{color:inherit}
+a:focus-visible,.tw:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--bg);padding:8px 12px;z-index:9}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);z-index:5}
+header div{max-width:920px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15px}
+header a{text-decoration:none;font-weight:600}
+main{max-width:920px;margin:0 auto;padding:40px 24px 96px}
+.intro{background:var(--surface);border-radius:12px;padding:16px 20px;margin:0 0 32px;font-size:15px;color:var(--ink-muted)}
+h1{font-size:40px;line-height:1.15;letter-spacing:-0.02em;margin:0 0 16px}
+h2{font-size:28px;line-height:1.25;margin:56px 0 16px;padding-top:24px;border-top:1px solid var(--border);scroll-margin-top:72px}
+h3{font-size:20px;margin:32px 0 12px;scroll-margin-top:72px}
+p,li{color:var(--ink)}
+blockquote{margin:16px 0;padding:12px 20px;border-left:3px solid var(--ink);background:var(--surface);border-radius:0 12px 12px 0}
+blockquote p{margin:6px 0}
+hr{border:0;margin:0}
+.tw{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--border)}
+th{background:var(--surface);font-weight:600}
+tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.9em;background:var(--surface);padding:2px 6px;border-radius:6px}
+pre{background:var(--surface);border-radius:12px;padding:16px 20px;overflow-x:auto;font-size:14px;line-height:1.5}
+pre code{background:none;padding:0}
+.hex{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sw{width:14px;height:14px;border-radius:4px;border:1px solid rgba(127,127,127,.5);display:inline-block}
+@media (max-width:600px){h1{font-size:30px}h2{font-size:24px}main{padding-top:28px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header><div><a href="/cases/easymath/#design-system">← Voltar ao case do EasyMath</a><a href="/">Larissa Petrungaro</a></div></header>
+<main id="conteudo">
+<p class="intro">Documento completo do design system que escrevi para o app EasyMath, publicado com autorização. As referências <code>DEC-xxx</code> apontam para as decisões registradas no protótipo navegável.</p>
+<h1 id="easy-math--design-system">Easy Math · Design System</h1>
+<p><strong>Versão:</strong> 0.1.0 · <strong>Data:</strong> 03/11/2026 · <strong>Status:</strong> rascunho para validação
+<strong>Responsável pelo design:</strong> UI/UX do projeto Easy Math
+<strong>Escopo:</strong> app do aluno (6º ao 9º ano), Android/iOS em Flutter</p>
+<blockquote>
+<p>Este documento reúne as regras visuais, de conteúdo e de comportamento decididas no redesenho do MVP. Toda regra aponta para a decisão que a originou (<code>DEC-xxx</code>), registrada no wireframe navegável.
+<strong>Base visual:</strong> a identidade do MVP foi mantida e corrigida onde conflitava com acessibilidade ou com as decisões de produto.</p>
+</blockquote>
+<hr />
+<h2 id="sumário">Sumário</h2>
+<ol>
+<li><a href="#1-como-versionar">Como versionar</a></li>
+<li><a href="#2-princípios">Princípios</a></li>
+<li><a href="#3-glossário">Glossário</a></li>
+<li><a href="#4-cores">Cores</a></li>
+<li><a href="#5-tipografia">Tipografia</a></li>
+<li><a href="#6-espaçamento-e-ritmo-vertical">Espaçamento e ritmo vertical</a></li>
+<li><a href="#7-forma-raios-bordas-e-elevação">Forma: raios, bordas e elevação</a></li>
+<li><a href="#8-ícones-e-símbolos-de-progresso">Ícones e símbolos de progresso</a></li>
+<li><a href="#9-componentes">Componentes</a></li>
+<li><a href="#10-movimento-e-celebração">Movimento e celebração</a></li>
+<li><a href="#11-regras-de-conteúdo-ux-writing">Regras de conteúdo (UX writing)</a></li>
+<li><a href="#12-acessibilidade">Acessibilidade</a></li>
+<li><a href="#13-pendências">Pendências</a></li>
+<li><a href="#14-changelog">Changelog</a></li>
+</ol>
+<hr />
+<h2 id="1-como-versionar">1. Como versionar</h2>
+<p>Versionamento semântico (<code>MAJOR.MINOR.PATCH</code>):</p>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Quando muda</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MAJOR</strong></td>
+<td>A mudança quebra algo já implementado</td>
+<td>Renomear ou remover um token</td>
+</tr>
+<tr>
+<td><strong>MINOR</strong></td>
+<td>Entra algo novo</td>
+<td>Novo componente, novo token</td>
+</tr>
+<tr>
+<td><strong>PATCH</strong></td>
+<td>Ajuste de valor sem mudar o nome</td>
+<td>Corrigir uma cor ou um espaçamento</td>
+</tr>
+</tbody>
+</table></div>
+<p>Enquanto estiver em <code>0.x</code>, o DS ainda está em descoberta e pode mudar sem aviso de quebra. Ele vira <code>1.0.0</code> no primeiro handoff aprovado. Cada entrada do changelog é organizada em <strong>Adicionado / Alterado / Removido / Corrigido</strong>.</p>
+<hr />
+<h2 id="2-princípios">2. Princípios</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Princípio</th>
+<th>Na prática</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Acerto antes do erro</strong></td>
+<td>Sempre mostrar primeiro o que o aluno já sabe. Erro vira "vale relembrar". Sem contadores zerados, sem sequência de dias (DEC-006).</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Sempre um próximo passo claro</strong></td>
+<td>Cada tela tem uma única ação principal, com texto.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Autonomia com guia</strong></td>
+<td>O aluno pode abrir qualquer etapa, casa ou unidade; nada é travado. O app sempre recomenda um caminho.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>O aluno é o protagonista; o livro é a referência</strong></td>
+<td>O capítulo do livro aparece como apoio, nunca como título. Sem jargão editorial ("Bl.", "§").</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Acessível por padrão</strong></td>
+<td>WCAG 2.1 AA. Estado nunca só por cor. Movimento reduzido respeitado.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Leve e tolerante a conexão ruim</strong></td>
+<td>Animações feitas no app, sem vídeo. Toda tela prevê carregando, erro e sem conexão.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Fala com quem tem de 11 a 14 anos</strong></td>
+<td>Tom direto e respeitoso, sem infantilizar. Celebração proporcional, sem exagero.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-glossário">3. Glossário</h2>
+<p>Termos oficiais da interface. Usar sempre estes, nesta forma.</p>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trilha</strong></td>
+<td>Tela principal com todo o conteúdo do livro</td>
+<td>Aba "Trilha"</td>
+</tr>
+<tr>
+<td><strong>Unidade</strong></td>
+<td>Grupo de capítulos com um tema em comum (uma por página na Trilha)</td>
+<td>Divisão real a definir com o pedagógico (DEC-020)</td>
+</tr>
+<tr>
+<td><strong>Capítulo</strong></td>
+<td>Capítulo do livro físico; agrupa casas</td>
+<td>Mesma numeração do livro</td>
+</tr>
+<tr>
+<td><strong>Casa</strong></td>
+<td>Unidade de estudo com um ciclo de 4 etapas</td>
+<td>O número interno da casa (ex.: 708) nunca aparece</td>
+</tr>
+<tr>
+<td><strong>Etapa</strong></td>
+<td>Cada passo do ciclo da casa</td>
+<td>Sempre 4: Descobrir, Lições, Aplicar, Demonstrar</td>
+</tr>
+<tr>
+<td><strong>Descobrir</strong></td>
+<td>1ª etapa: mostra o que o aluno já sabe e o que vale relembrar</td>
+<td>Nome mantido pelo pedagógico (DEC-030)</td>
+</tr>
+<tr>
+<td><strong>Lição</strong></td>
+<td>Conteúdo de ensino dentro da etapa Lições</td>
+<td>Usar sempre com o nome do tema: "Lição · Simplificando frações" (DEC-007)</td>
+</tr>
+<tr>
+<td><strong>Aplicar</strong></td>
+<td>3ª etapa: prática</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Demonstrar</strong></td>
+<td>4ª etapa: mostra que domina; acertando, a casa fica dominada</td>
+<td>Acessível só pela lista de etapas (DEC-027)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Status</strong></p>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Objeto</th>
+<th>Status possíveis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Etapa</td>
+<td><code>A fazer</code> · <code>Fazendo</code> · <code>Feito</code></td>
+</tr>
+<tr>
+<td>Casa</td>
+<td><code>Nova</code> · <code>Em andamento</code> · <code>Dominada</code></td>
+</tr>
+<tr>
+<td>Capítulo / Unidade</td>
+<td><code>Nova</code> · <code>X de Y dominadas</code> · <code>Dominado(a)</code></td>
+</tr>
+<tr>
+<td>Antes do ponto de partida</td>
+<td><code>Nova · antes do seu ponto de partida</code> (DEC-024)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-cores">4. Cores</h2>
+<p>Nomes no padrão <code>ColorScheme</code> do Material 3, para uso direto no <code>ThemeData</code>. Contraste medido sobre o fundo indicado.</p>
+<h3 id="41-paleta-base-tema-claro">4.1 Paleta base (tema claro)</h3>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Valor</th>
+<th>Uso</th>
+<th>Contraste</th>
+<th>Origem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>primary</code></td>
+<td><span class="hex"><span class="sw" style="background:#2875CD" aria-hidden="true"></span><code>#2875CD</code></span></td>
+<td>Botão principal, links, foco</td>
+<td>4.65:1 sobre <code>surface</code></td>
+<td>Mantido do MVP</td>
+</tr>
+<tr>
+<td><code>onPrimary</code></td>
+<td><span class="hex"><span class="sw" style="background:#FFFFFF" aria-hidden="true"></span><code>#FFFFFF</code></span></td>
+<td>Texto sobre <code>primary</code></td>
+<td>4.65:1</td>
+<td>Mantido</td>
+</tr>
+<tr>
+<td><code>primaryContainer</code></td>
+<td><span class="hex"><span class="sw" style="background:#EAF4FE" aria-hidden="true"></span><code>#EAF4FE</code></span></td>
+<td>Fundo de destaque leve (linha "você está aqui")</td>
+<td>—</td>
+<td>Mantido</td>
+</tr>
+<tr>
+<td><code>onPrimaryContainer</code></td>
+<td><span class="hex"><span class="sw" style="background:#17305A" aria-hidden="true"></span><code>#17305A</code></span></td>
+<td>Texto sobre <code>primaryContainer</code></td>
+<td>11.7:1</td>
+<td>Mantido</td>
+</tr>
+<tr>
+<td><code>onSurface</code></td>
+<td><span class="hex"><span class="sw" style="background:#17305A" aria-hidden="true"></span><code>#17305A</code></span></td>
+<td>Títulos e texto principal</td>
+<td>13.1:1 sobre <code>surface</code></td>
+<td>Mantido (azul-marinho do MVP)</td>
+</tr>
+<tr>
+<td><code>onSurfaceVariant</code></td>
+<td><span class="hex"><span class="sw" style="background:#4A5B74" aria-hidden="true"></span><code>#4A5B74</code></span></td>
+<td>Texto secundário, rótulos, status</td>
+<td>6.9:1 sobre <code>surface</code>; 6.3:1 sobre <code>surfaceContainer</code></td>
+<td><strong>Corrigido</strong>: cinzas do MVP abaixo de 4.5:1</td>
+</tr>
+<tr>
+<td><code>surface</code></td>
+<td><span class="hex"><span class="sw" style="background:#FFFFFF" aria-hidden="true"></span><code>#FFFFFF</code></span></td>
+<td>Fundo das telas e cards</td>
+<td>—</td>
+<td>Mantido</td>
+</tr>
+<tr>
+<td><code>surfaceContainer</code></td>
+<td><span class="hex"><span class="sw" style="background:#F2F5F9" aria-hidden="true"></span><code>#F2F5F9</code></span></td>
+<td>Card de capítulo dominado, "Próxima unidade", barras</td>
+<td>—</td>
+<td>Novo</td>
+</tr>
+<tr>
+<td><code>surfaceContainerHigh</code></td>
+<td><span class="hex"><span class="sw" style="background:#EDEEF3" aria-hidden="true"></span><code>#EDEEF3</code></span></td>
+<td>Barra de navegação inferior</td>
+<td>—</td>
+<td>Mantido</td>
+</tr>
+<tr>
+<td><code>outline</code></td>
+<td><span class="hex"><span class="sw" style="background:#7D8A9E" aria-hidden="true"></span><code>#7D8A9E</code></span></td>
+<td>Bordas de campos, partes vazias do anel</td>
+<td>3.5:1 sobre <code>surface</code> (mín. 3:1)</td>
+<td><strong>Corrigido</strong></td>
+</tr>
+<tr>
+<td><code>outlineVariant</code></td>
+<td><span class="hex"><span class="sw" style="background:#C5CFDC" aria-hidden="true"></span><code>#C5CFDC</code></span></td>
+<td>Divisores e bordas decorativas</td>
+<td>Decorativo</td>
+<td>Novo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-cores-de-significado">4.2 Cores de significado</h3>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Valor</th>
+<th>Uso</th>
+<th>Contraste</th>
+<th>Origem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>success</code></td>
+<td><span class="hex"><span class="sw" style="background:#2E9467" aria-hidden="true"></span><code>#2E9467</code></span></td>
+<td>Gráficos: partes feitas do anel, check, barra de dominado</td>
+<td>3.8:1 sobre <code>surface</code></td>
+<td><strong>Corrigido</strong>: verde do MVP (<span class="hex"><span class="sw" style="background:#3DAA7E" aria-hidden="true"></span><code>#3DAA7E</code></span>) tinha 2.9:1</td>
+</tr>
+<tr>
+<td><code>onSuccessText</code></td>
+<td><span class="hex"><span class="sw" style="background:#237A55" aria-hidden="true"></span><code>#237A55</code></span></td>
+<td>Texto "Dominada", "Feito"</td>
+<td>5.3:1 sobre <code>surface</code></td>
+<td>Novo</td>
+</tr>
+<tr>
+<td><code>successContainer</code></td>
+<td><span class="hex"><span class="sw" style="background:#E3F4EC" aria-hidden="true"></span><code>#E3F4EC</code></span></td>
+<td>Fundo de selo de dominado</td>
+<td>—</td>
+<td>Mantido (ajustado)</td>
+</tr>
+<tr>
+<td><code>highlight</code></td>
+<td><span class="hex"><span class="sw" style="background:#F5BA3C" aria-hidden="true"></span><code>#F5BA3C</code></span></td>
+<td><strong>Só fundo</strong>: celebração, selo "Novo", conquistas</td>
+<td>Texto sobre ele: <code>onSurface</code> (7.4:1)</td>
+<td><strong>Mudou de papel</strong>: deixou de significar "em andamento"</td>
+</tr>
+<tr>
+<td><code>highlightContainer</code></td>
+<td><span class="hex"><span class="sw" style="background:#FFF3D6" aria-hidden="true"></span><code>#FFF3D6</code></span></td>
+<td>Fundo suave de destaque</td>
+<td>—</td>
+<td>Novo</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Regras de cor</strong></p>
+<ul>
+<li>O <strong>amarelo nunca é texto</strong> e nunca indica estado sozinho (1.75:1 sobre branco). Ele marca <strong>celebração e destaque</strong>.</li>
+<li><strong>"Em andamento" não tem cor própria</strong>: é dito pelo anel de 4 partes e pelo texto (DEC-019).</li>
+<li>O <strong>verde é só para dominado e acerto</strong>.</li>
+<li>Não usar vermelho para erro do aluno. "Vale relembrar" usa <code>onSurface</code> com ícone ↻ (princípio 1).</li>
+<li><strong>Tema escuro</strong>: previsto para a v0.2.0.</li>
+</ul>
+<hr />
+<h2 id="5-tipografia">5. Tipografia</h2>
+<p><strong>Família:</strong> Nunito (a mesma linha arredondada do MVP), com <code>sans-serif</code> do sistema como alternativa.
+<strong>Escala</strong> (nomes do <code>TextTheme</code> do Material 3):</p>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Tamanho / altura de linha</th>
+<th>Peso</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>headlineMedium</code></td>
+<td>26 / 32</td>
+<td>800</td>
+<td>Título de celebração ("Unidade dominada!")</td>
+</tr>
+<tr>
+<td><code>headlineSmall</code></td>
+<td>24 / 30</td>
+<td>800</td>
+<td>Título de tela ("Sua trilha", nome da casa)</td>
+</tr>
+<tr>
+<td><code>titleLarge</code></td>
+<td>20 / 26</td>
+<td>700</td>
+<td>Título do card "Continue aqui"</td>
+</tr>
+<tr>
+<td><code>titleMedium</code></td>
+<td>17 / 22</td>
+<td>700</td>
+<td>Nome da unidade, nome do capítulo</td>
+</tr>
+<tr>
+<td><code>titleSmall</code></td>
+<td>15 / 20</td>
+<td>700</td>
+<td>Nome da casa na lista, nome da etapa</td>
+</tr>
+<tr>
+<td><code>bodyLarge</code></td>
+<td>16 / 24</td>
+<td>400</td>
+<td>Texto corrido, dicas</td>
+</tr>
+<tr>
+<td><code>bodyMedium</code></td>
+<td>14 / 20</td>
+<td>400</td>
+<td>Status e textos de apoio (mínimo para texto de leitura)</td>
+</tr>
+<tr>
+<td><code>labelLarge</code></td>
+<td>16 / 20</td>
+<td>700</td>
+<td>Botões</td>
+</tr>
+<tr>
+<td><code>labelSmall</code> (rótulo)</td>
+<td>11 / 14</td>
+<td>700, caixa alta, espaçamento 0.08em</td>
+<td>Rótulos: "CONTINUE AQUI", "CAPÍTULO 7 · FRAÇÕES"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Regras</strong></p>
+<ul>
+<li>Texto de leitura nunca abaixo de 14px. Rótulos em caixa alta podem ter 11px, mas nunca carregam informação que não esteja em outro lugar.</li>
+<li>O app respeita o tamanho de fonte do sistema. Acima de 150%, o botão fixo do rodapé deixa de ser fixo (DEC-011).</li>
+</ul>
+<hr />
+<h2 id="6-espaçamento-e-ritmo-vertical">6. Espaçamento e ritmo vertical</h2>
+<p>Grade de 4px. Tokens:</p>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>space-1</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>space-2</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>space-3</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>space-4</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>space-5</code></td>
+<td>20</td>
+</tr>
+<tr>
+<td><code>space-6</code></td>
+<td>24</td>
+</tr>
+<tr>
+<td><code>space-8</code></td>
+<td>32</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ritmo vertical</strong> (validado no wireframe v0.54):</p>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Entre</th>
+<th>Espaço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barra superior → primeiro conteúdo</td>
+<td><code>space-6</code> (24) — no wireframe, 22</td>
+</tr>
+<tr>
+<td>Blocos (card, cabeçalho de unidade, lista)</td>
+<td><code>space-5</code> (20)</td>
+</tr>
+<tr>
+<td>Rótulo → título</td>
+<td><code>space-2</code> (8)</td>
+</tr>
+<tr>
+<td>Título → subtítulo</td>
+<td><code>space-2</code> (8)</td>
+</tr>
+<tr>
+<td>Margem lateral da tela</td>
+<td><code>space-4</code> (16)</td>
+</tr>
+<tr>
+<td>Padding interno de card</td>
+<td><code>space-4</code> (16)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Regra: o respiro separa <strong>grupos</strong>. Elementos que se leem juntos (rótulo + título, título + subtítulo) ficam próximos.</p>
+<hr />
+<h2 id="7-forma-raios-bordas-e-elevação">7. Forma: raios, bordas e elevação</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Valor</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>radius-sm</code></td>
+<td>10</td>
+<td>Campos de texto, linhas de opção</td>
+</tr>
+<tr>
+<td><code>radius-md</code></td>
+<td>12</td>
+<td>Botões</td>
+</tr>
+<tr>
+<td><code>radius-lg</code></td>
+<td>14</td>
+<td>Cards (casa, capítulo, "Próxima unidade")</td>
+</tr>
+<tr>
+<td><code>radius-xl</code></td>
+<td>18</td>
+<td>Topo das folhas (bottom sheets)</td>
+</tr>
+<tr>
+<td><code>radius-full</code></td>
+<td>999</td>
+<td>Pílulas e chips</td>
+</tr>
+<tr>
+<td><code>border-thin</code></td>
+<td>1px <code>outlineVariant</code></td>
+<td>Divisores, cards comuns</td>
+</tr>
+<tr>
+<td><code>border-strong</code></td>
+<td>2px <code>onSurface</code></td>
+<td>Card "Continue aqui", capítulo atual, "Próxima unidade"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Elevação:</strong> quase nenhuma. Sombra só em folhas e em elementos que flutuam sobre o conteúdo.</p>
+<hr />
+<h2 id="8-ícones-e-símbolos-de-progresso">8. Ícones e símbolos de progresso</h2>
+<h3 id="81-um-símbolo-para-cada-nível-dec-023">8.1 Um símbolo para cada nível (DEC-023)</h3>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Símbolo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Casa</strong></td>
+<td>Anel de 4 partes</td>
+</tr>
+<tr>
+<td><strong>Capítulo</strong></td>
+<td>Número do capítulo num círculo; ganha check quando dominado</td>
+</tr>
+<tr>
+<td><strong>Unidade</strong></td>
+<td>Ícone simples da unidade</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-anel-de-4-partes-dec-019">8.2 Anel de 4 partes (DEC-019)</h3>
+<ul>
+<li><strong>Único indicador de progresso de uma casa.</strong> Cada parte é uma etapa.</li>
+<li>Nova: 4 partes vazias (<code>outline</code>, traço fino). Em andamento: partes feitas preenchidas (<code>success</code> na alta fidelidade; traço mais grosso que as vazias). Dominada: <strong>check</strong> no lugar do anel.</li>
+<li>Partes feitas são mais grossas que as vazias, para a diferença não depender só da cor.</li>
+<li>Tamanhos: 28px (lista), 48px (card "Continue aqui"), 96px (celebração).</li>
+<li>Leitor de tela: "Em andamento, 2 de 4 etapas feitas".</li>
+<li><strong>Não usar o anel para contar outra coisa</strong> (capítulos, unidades).</li>
+<li>O círculo tracejado foi removido do app.</li>
+</ul>
+<h3 id="83-ícone-da-unidade">8.3 Ícone da unidade</h3>
+<ul>
+<li><strong>Ícone simples, não ilustração detalhada.</strong> Uma ou duas formas reconhecíveis, sem texto, sem cena.</li>
+<li>Exibido em 36–48px (cabeçalho da unidade: 40px). Precisa ser legível pequeno e funcionar em um tom só.</li>
+<li>Um ícone por unidade; o mesmo ícone aparece no cabeçalho, no card "Próxima unidade", na folha de unidades e no selo de Conquistas.</li>
+</ul>
+<h3 id="84-etapas-da-casa-dec-008-dec-029">8.4 Etapas da casa (DEC-008, DEC-029)</h3>
+<ul>
+<li>Etapa a fazer: número em círculo de linha contínua (<code>outline</code>).</li>
+<li>Etapa atual: número com contorno forte e fundo <code>primaryContainer</code>.</li>
+<li>Etapa feita: <strong>check</strong>.</li>
+</ul>
+<hr />
+<h2 id="9-componentes">9. Componentes</h2>
+<p>Cada componente lista: anatomia, estados e decisões de origem.</p>
+<h3 id="91-botões">9.1 Botões</h3>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Visual</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primário</strong></td>
+<td>Fundo <code>primary</code>, texto <code>onPrimary</code>, altura 48, <code>radius-md</code></td>
+<td>Uma por tela: "Continuar lição", "Começar", "Continuar a trilha"</td>
+</tr>
+<tr>
+<td><strong>Secundário</strong></td>
+<td>Contorno 1.5px <code>onSurface</code>, fundo transparente</td>
+<td>Alternativa de mesmo peso (raro)</td>
+</tr>
+<tr>
+<td><strong>Terciário</strong></td>
+<td>Só texto, negrito, sublinhado, altura mínima 44</td>
+<td>"Praticar de novo", "Voltar para a Unidade 2", "Entendi"</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A ação principal <strong>sempre tem texto</strong>. Botão só com ícone não é ação principal (o ▶ redondo foi descartado por lembrar "tocar vídeo").</li>
+<li>Área de toque mínima: 44×44 (recomendado 48×48).</li>
+</ul>
+<h3 id="92-card-continue-aqui--comece-aqui-dec-022-dec-024">9.2 Card "Continue aqui" / "Comece aqui" (DEC-022, DEC-024)</h3>
+<pre><code>CONTINUE AQUI                         ← labelSmall
+(anel 48) CAPÍTULO 7 · FRAÇÕES        ← labelSmall
+          Simplificando frações       ← titleLarge: o que fazer agora
+          Simplificação · Etapa 2 de 4 ← bodyMedium
+[ Continuar lição ]                   ← botão primário
+</code></pre>
+<ul>
+<li>O título é <strong>sempre o que o aluno vai fazer agora</strong>: a lição em andamento, ou, numa casa nova, o nome da casa com "Descobrir · Etapa 1 de 4".</li>
+<li>Primeiro acesso: rótulo "Comece aqui" e botão "Começar".</li>
+<li>"Continue aqui" aponta a última lição acessada (DEC-005). Sem linha "Também em andamento".</li>
+</ul>
+<h3 id="93-cabeçalho-da-unidade-dec-021">9.3 Cabeçalho da unidade (DEC-021)</h3>
+<ul>
+<li>Rótulo "Unidade X de 6", ícone da unidade (40px) + nome (<code>titleMedium</code>), barra de progresso e "X de Y capítulos dominados".</li>
+<li>Fixo no topo ao rolar a lista.</li>
+<li>Unidade dominada: check + "<strong>Dominada</strong> · Y de Y capítulos" e barra cheia.</li>
+</ul>
+<h3 id="94-barra-de-unidades-dec-021">9.4 Barra de unidades (DEC-021)</h3>
+<ul>
+<li>Faixa fixa acima da navegação inferior: <code>‹  Todas as unidades ⌃  ›</code>.</li>
+<li>Setas de 40px nas pontas, na zona do polegar. O centro abre a <strong>folha de unidades</strong>.</li>
+<li>Deslizar a lista para os lados também troca de unidade.</li>
+</ul>
+<h3 id="95-folha-de-unidades">9.5 Folha de unidades</h3>
+<ul>
+<li>Bottom sheet com título "Unidades do livro" e botão ✕.</li>
+<li>Uma linha por unidade: ícone, "N · Nome", status (Dominada com check / "X de Y capítulos · Você está aqui" / "Nova · Y capítulos").</li>
+<li>Unidade atual destacada. Tocar leva direto à unidade.</li>
+<li>Mesmo componente da lista "Escolher o capítulo" do primeiro acesso.</li>
+</ul>
+<h3 id="96-card-de-capítulo-sanfona">9.6 Card de capítulo (sanfona)</h3>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Visual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nova</td>
+<td>Fundo <code>surface</code>, borda <code>outlineVariant</code>, fechado</td>
+</tr>
+<tr>
+<td>Atual</td>
+<td>Borda <code>border-strong</code>, aberto, rótulo "Capítulo X · atual"</td>
+</tr>
+<tr>
+<td>Ponto de partida</td>
+<td>Igual ao atual, rótulo "Capítulo X · você começa aqui"</td>
+</tr>
+<tr>
+<td>Dominado</td>
+<td>Fundo <code>surfaceContainer</code>, check à esquerda, fechado</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Dentro do capítulo atual, as casas dominadas viram uma linha "N casas dominadas" que expande.</li>
+<li>Sanfona só em listas que crescem (capítulos); dentro da casa, só as lições usam sanfona (DEC-010).</li>
+</ul>
+<h3 id="97-linha-de-casa-lista-do-capítulo">9.7 Linha de casa (lista do capítulo)</h3>
+<ul>
+<li>Ícone de status (anel ou check) + nome (<code>titleSmall</code>) + status (<code>bodyMedium</code>).</li>
+<li>Casa atual: fundo <code>primaryContainer</code>, barra lateral de 3px <code>onSurface</code>, status "<strong>Em andamento · Você está aqui</strong>".</li>
+<li>Sem referência ao livro na linha (DEC-013).</li>
+</ul>
+<h3 id="98-card-próxima-unidade">9.8 Card "Próxima unidade"</h3>
+<ul>
+<li>Sempre ativo, no fim da lista da unidade.</li>
+<li>Ícone da próxima unidade (36px), rótulo "Próxima unidade", nome e seta.</li>
+<li>Fundo <code>surfaceContainer</code> + <code>border-strong</code>, para não parecer um capítulo.</li>
+<li>Quando a unidade atual está dominada: fundo <code>onSurface</code>, texto branco (destaque de próximo passo).</li>
+<li>Abaixo dele, fora da unidade atual: botão terciário "↩ Voltar para a Unidade X".</li>
+</ul>
+<h3 id="99-cabeçalho-da-casa-dec-012-dec-026-dec-028">9.9 Cabeçalho da casa (DEC-012, DEC-026, DEC-028)</h3>
+<pre><code>‹ Trilha                    (?)  [Escanear]
+📖 CAPÍTULO 7 · FRAÇÕES
+Simplificação
+▬▬▬▬ ▬▬▭▭ ▭▭▭▭ ▭▭▭▭
+Em andamento · 1 de 4 etapas feitas
+</code></pre>
+<ul>
+<li>"?" discreto: 32px, borda <code>outlineVariant</code>, texto <code>onSurfaceVariant</code>; área de toque de 44px. Abre a folha "Como funciona uma casa".</li>
+<li>"Escanear": pílula com ícone e rótulo. Só existe na tela da casa.</li>
+<li>Capítulo e livro numa linha só, com o ícone do livro.</li>
+</ul>
+<h3 id="910-lista-de-etapas-da-casa">9.10 Lista de etapas da casa</h3>
+<ul>
+<li>Bloco único com divisores (sem cards separados por etapa).</li>
+<li>Lições em sanfona: aberta quando há lição em andamento; fechada quando todas estão feitas.</li>
+<li>Status: "Feito", "Fazendo · lição 2 de 3", "A fazer".</li>
+<li>Sem atalho para o Demonstrar (DEC-027).</li>
+</ul>
+<h3 id="911-rodapé-fixo-da-casa-dec-011">9.11 Rodapé fixo da casa (DEC-011)</h3>
+<ul>
+<li>Botão primário fixo acima da navegação: "Continuar lição" / "Começar" / "Continuar a trilha".</li>
+<li>Casa dominada: "Continuar a trilha" + terciário "Praticar de novo".</li>
+<li>Fonte acima de 150%: deixa de ser fixo.</li>
+</ul>
+<h3 id="912-dica-de-primeiro-uso-dec-025">9.12 Dica de primeiro uso (DEC-025)</h3>
+<ul>
+<li>Bloco com borda tracejada <code>outline</code>, título <code>titleSmall</code>, texto <code>bodyMedium</code>, terciário "Entendi".</li>
+<li>Aparece <strong>uma vez</strong>, na primeira casa aberta. Some ao tocar em "Entendi".</li>
+</ul>
+<h3 id="913-folha-bottom-sheet">9.13 Folha (bottom sheet)</h3>
+<ul>
+<li><code>radius-xl</code> no topo, alça de arraste, título, ✕ visível (nem todos sabem arrastar).</li>
+<li>Foco preso na folha enquanto aberta; fecha com ✕, toque fora ou arraste.</li>
+</ul>
+<h3 id="914-barra-de-navegação-inferior">9.14 Barra de navegação inferior</h3>
+<ul>
+<li>4 abas: Trilha, Revisar, Conquistas, Mais. Ícone + rótulo sempre.</li>
+<li>Fundo <code>surfaceContainerHigh</code>; aba ativa com pílula <code>primaryContainer</code>.</li>
+<li>Some nas telas de execução (etapas), que ficam em modo foco.</li>
+</ul>
+<h3 id="915-telas-de-celebração-dec-023">9.15 Telas de celebração (DEC-023)</h3>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Tela</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Casa</td>
+<td>Tela de resultado: anel se completa e vira check; "Casa dominada!"; acertos ("5 de 6"); "Continuar a trilha" + terciário "Rever minhas respostas"</td>
+</tr>
+<tr>
+<td>Capítulo</td>
+<td>Tela de resultado com uma mensagem só: número do capítulo com check, "Capítulo dominado!", a casa como frase de contexto, "Próximo: Capítulo 8"</td>
+</tr>
+<tr>
+<td>Unidade</td>
+<td>Tela própria: ícone da unidade com check e brilho curto, lista dos capítulos, "Seguir para a Unidade X" + terciário "Ver minhas conquistas"</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="10-movimento-e-celebração">10. Movimento e celebração</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Regra</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duração de celebração</td>
+<td>1 a 2 s, pode ser pulada com um toque</td>
+</tr>
+<tr>
+<td>Transições de interface</td>
+<td>200–300 ms, <code>ease-out</code></td>
+</tr>
+<tr>
+<td>Movimento reduzido</td>
+<td>Mostra o estado final, sem animação</td>
+</tr>
+<tr>
+<td>Som</td>
+<td><strong>Desligado por padrão</strong>; opção na aba Mais</td>
+</tr>
+<tr>
+<td>Formato</td>
+<td>Animação feita no app (Flutter), sem vídeo nem arquivos pesados</td>
+</tr>
+<tr>
+<td>Tom</td>
+<td>Sem confete na tela toda; brilho curto e localizado</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Proporcionalidade:</strong> casa &lt; capítulo &lt; unidade. Se tudo vira festa, nada é especial.</p>
+<hr />
+<h2 id="11-regras-de-conteúdo-ux-writing">11. Regras de conteúdo (UX writing)</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Regra</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nunca cortar nomes com reticências; quebrar em até 2 linhas</td>
+<td>"Capítulo 2 · Sistema de numeração decimal" quebra, não vira "Sistema de num…"</td>
+</tr>
+<tr>
+<td>Nome de unidade e capítulo: até ~24 caracteres (orientação ao pedagógico)</td>
+<td>"Medidas e formas" ✓</td>
+</tr>
+<tr>
+<td>Toda microabilidade precisa de um <strong>nome para o aluno</strong> (até ~40 caracteres), além da descrição técnica</td>
+<td>"Comparar frações do mesmo inteiro" no lugar de "Reconhecer que comparar quantidades… (EM6-NUM-025)"</td>
+</tr>
+<tr>
+<td>Códigos internos nunca aparecem (casa 708, EM6-NUM-025, "Bl.", "§")</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Erro vira "vale relembrar"</td>
+<td>"2 respostas a reforçar" → "Vale relembrar"</td>
+</tr>
+<tr>
+<td>Ações com verbo</td>
+<td>"Continuar lição", "Seguir para a Unidade 3"</td>
+</tr>
+<tr>
+<td>"Lição" sempre com o tema</td>
+<td>"Lição · Simplificando frações" (evita "lição de casa")</td>
+</tr>
+<tr>
+<td>Concordância por objeto</td>
+<td>Etapa: "Feito"; casa: "Dominada"; capítulo: "Dominado"</td>
+</tr>
+<tr>
+<td>Celebrar o feito, não pontos</td>
+<td>"Você acertou 5 de 6", sem ranking nem sequência</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="12-acessibilidade">12. Acessibilidade</h2>
+<ul>
+<li><strong>Contraste:</strong> texto ≥ 4.5:1; texto grande e elementos gráficos ≥ 3:1. Valores medidos na seção 4.</li>
+<li><strong>Estado nunca só por cor:</strong> ícone + texto sempre (anel, check, "Você está aqui").</li>
+<li><strong>Toque:</strong> mínimo 44×44.</li>
+<li><strong>Leitor de tela:</strong> anel anuncia "X de 4 etapas feitas"; ícones decorativos ocultos; folhas prendem o foco.</li>
+<li><strong>Fonte do sistema:</strong> respeitada; layout testado até 200%.</li>
+<li><strong>Movimento reduzido:</strong> respeitado em todas as animações.</li>
+<li><strong>Requisito comercial:</strong> vendas para redes públicas costumam exigir LBI (Lei 13.146), eMAG e WCAG.</li>
+</ul>
+<hr />
+<h2 id="13-pendências">13. Pendências</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Depende de</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Divisão real das unidades e nomes</td>
+<td>Time pedagógico</td>
+</tr>
+<tr>
+<td>Nomes de microabilidade para o aluno</td>
+<td>Time pedagógico</td>
+</tr>
+<tr>
+<td>Consentimento do responsável (LGPD)</td>
+<td>Colaboradores / jurídico</td>
+</tr>
+<tr>
+<td>Tema escuro</td>
+<td>v0.2.0</td>
+</tr>
+<tr>
+<td>Estados de carregando, erro e sem conexão</td>
+<td>Próximas telas</td>
+</tr>
+<tr>
+<td>Inventário dos tokens já existentes no código Flutter</td>
+<td>Acesso ao repositório</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="14-changelog">14. Changelog</h2>
+<h3 id="010--03112026">[0.1.0] · 03/11/2026</h3>
+<p><strong>Adicionado</strong>
+- Primeira versão: princípios, glossário, cores, tipografia, espaçamento, forma, ícones, 15 componentes, movimento, regras de conteúdo e acessibilidade.
+- Tokens no padrão Material 3 para uso no Flutter.
+- Regras derivadas das decisões DEC-001 a DEC-030 do wireframe.</p>
+<p><strong>Corrigido (em relação ao MVP)</strong>
+- Cinzas de texto secundário: <code>onSurfaceVariant</code> <span class="hex"><span class="sw" style="background:#4A5B74" aria-hidden="true"></span><code>#4A5B74</code></span> (6.9:1).
+- Verde: <code>success</code> <span class="hex"><span class="sw" style="background:#2E9467" aria-hidden="true"></span><code>#2E9467</code></span> para gráficos (3.8:1) e <code>onSuccessText</code> <span class="hex"><span class="sw" style="background:#237A55" aria-hidden="true"></span><code>#237A55</code></span> para texto (5.3:1). O verde do MVP tinha 2.9:1.
+- Bordas e partes vazias do anel: <code>outline</code> <span class="hex"><span class="sw" style="background:#7D8A9E" aria-hidden="true"></span><code>#7D8A9E</code></span> (3.5:1).</p>
+<p><strong>Alterado</strong>
+- Amarelo deixa de indicar "em andamento" e passa a ser cor de celebração e destaque, só como fundo.</p>
+<p style="margin-top:56px"><a href="/cases/easymath/#design-system">← Voltar ao case do EasyMath</a></p>
+</main>
+</body>
+</html>
