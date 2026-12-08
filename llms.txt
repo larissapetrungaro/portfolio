@@ -5,7 +5,7 @@
 
 Este arquivo resume o portfólio para agentes de IA. Todas as páginas existem em português (/) e em inglês (/en/).
 
-- Cargo atual: Web Designer atuando como UX/UI na LM Cursos de Trânsito (10/2025–atual). Única designer de quatro produtos, da pesquisa ao handoff: LM Cursos de Trânsito, Oficina Concursos, Facilita CNH e EasyMath.
+- Cargo atual: Web Designer atuando como UX/UI na LM Cursos de Trânsito (10/2025–atual). Design de quatro produtos digitais da empresa: LM Cursos de Trânsito, Oficina Concursos, Facilita CNH e EasyMath.
 - Antes: UX/UI Designer freelance na Clubee (2024–2025) e na Cria Dev (2024), UI Designer freelance no Galpão da Sopa (2024), Designer no Ministério Público do RJ (2019–2020).
 - Formação: pós-graduação em Gestão de Projetos (Descomplica, 2022–2023); graduação em Design e Comunicação Visual (Estácio de Sá, 2017–2021).
 - Ferramentas: Figma, FigJam, Miro, Lovable, Claude, ChatGPT, Magnific, HTML e CSS.
